@@ -44,7 +44,11 @@ function countFields(data) {
   return counts;
 }
 
-const inputName = readdirSync(inputDir).find((name) => name.endsWith(".in"));
+// Sorted, so the choice is deterministic even if the input directory
+// ever holds more than the one .in file the brief promises.
+const inputName = readdirSync(inputDir)
+  .sort()
+  .find((name) => name.endsWith(".in"));
 if (!inputName) throw new Error(`no .in file in ${inputDir}`);
 const counts = countFields(readFileSync(join(inputDir, inputName)));
 mkdirSync(outputDir, { recursive: true });
