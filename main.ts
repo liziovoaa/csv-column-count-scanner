@@ -14,6 +14,10 @@ const COMMA = 0x2c;
 const QUOTE = 0x22;
 const LF = 0x0a;
 
+/**
+ * @param {Buffer} data raw UTF-8 bytes of the whole input file
+ * @returns {number[]} field count of each line, in file order
+ */
 function countFields(data) {
   const counts = [];
   let commas = 0;
