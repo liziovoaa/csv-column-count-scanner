@@ -56,8 +56,8 @@ const inputName = readdirSync(inputDir)
 if (!inputName) throw new Error(`no .in file in ${inputDir}`);
 const counts = countFields(readFileSync(join(inputDir, inputName)));
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(
-  join(outputDir, inputName.replace(/\.in$/, ".out")),
-  counts.length ? counts.join("\n") + "\n" : "",
-);
+// One decimal count per line, each ending in LF; a file with no lines
+// at all (which the brief excludes) would write an empty answer.
+const answer = counts.length ? counts.join("\n") + "\n" : "";
+writeFileSync(join(outputDir, inputName.replace(/\.in$/, ".out")), answer);
 console.log(`counted ${counts.length} line(s) from ${inputName}`);
